@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.db
+*.db-*
+*.sqlite*
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+data/

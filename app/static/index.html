@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Quality Lab</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Data Quality Lab</h1>
+    <p class="subtitle">Data quality assessment and anomaly detection for CSV exports</p>
+  </div>
+  <nav class="topnav">
+    <a href="/" aria-current="page">CSV scans</a>
+    <a href="/demo">Event API demo</a>
+    <a href="/docs">API documentation</a>
+    <span class="badge-local" title="The application runs on this computer only">Local session</span>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <section class="card" aria-labelledby="upload-title">
+      <h2 id="upload-title">New scan</h2>
+      <form id="upload-form">
+        <label class="dropzone" id="dropzone" for="file-input">
+          <span class="dz-main">Choose CSV files or drop them here</span>
+          <span class="dz-hint">Up to 5 UTF-8 files, 6 MiB each, 20 MiB per scan</span>
+          <input id="file-input" name="files" type="file" accept=".csv,text/csv" multiple>
+        </label>
+        <ul id="selected-files" class="file-list" aria-live="polite"></ul>
+        <button id="scan-button" type="submit" class="btn-primary" disabled>Run checks</button>
+        <p id="upload-message" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="history-title">
+      <h2 id="history-title">Recent scans</h2>
+      <ul id="history" class="history"></ul>
+    </section>
+  </aside>
+
+  <main class="content">
+    <section id="empty-state" class="card empty">
+      <h2>No scan selected</h2>
+      <p>Upload events, postbacks, identifier mappings or any other CSV export and run the checks.
+         Results of earlier scans can be reopened from the list of recent scans.</p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="scan-head">
+        <div>
+          <h2 id="scan-title">Scan</h2>
+          <p id="scan-meta" class="muted"></p>
+        </div>
+        <div class="exports">
+          <a id="export-csv" class="btn-secondary" href="#">Download CSV issue list</a>
+          <a id="export-pdf" class="btn-secondary" href="#">Download PDF report</a>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi kpi-score"><span class="kpi-label">Quality score</span><span id="kpi-score" class="kpi-value"></span><span class="kpi-note">rows without critical findings</span></div>
+        <div class="kpi"><span class="kpi-label">Records analysed</span><span id="kpi-rows" class="kpi-value"></span><span id="kpi-rows-note" class="kpi-note"></span></div>
+        <div class="kpi kpi-critical"><span class="kpi-label">Critical</span><span id="kpi-critical" class="kpi-value"></span><span class="kpi-note">affect the score</span></div>
+        <div class="kpi kpi-warning"><span class="kpi-label">Warnings</span><span id="kpi-warning" class="kpi-value"></span><span class="kpi-note">shown separately</span></div>
+        <div class="kpi kpi-anomaly"><span class="kpi-label">Anomaly flags</span><span id="kpi-anomaly" class="kpi-value"></span><span class="kpi-note">for review</span></div>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <h3>Quality dimensions</h3>
+          <div id="dimensions" class="dimensions"></div>
+        </section>
+        <section class="card">
+          <h3>Files</h3>
+          <table class="table compact">
+            <thead><tr><th>File</th><th>Type</th><th>Inferred by</th><th class="num">Rows</th><th class="num">Columns</th><th class="num">Failing rows</th></tr></thead>
+            <tbody id="files-body"></tbody>
+          </table>
+        </section>
+      </div>
+
+      <section class="card" id="volume-card">
+        <div class="card-head">
+          <h3>Daily record volume (UTC)</h3>
+          <select id="volume-file" aria-label="File for the volume chart"></select>
+        </div>
+        <div id="volume-chart" class="chart"></div>
+        <p class="legend"><span class="lg lg-count"></span>records per day <span class="lg lg-base"></span>median of the preceding 7 days <span class="lg lg-flag"></span>flagged day</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h3>Findings</h3>
+          <span id="findings-count" class="muted"></span>
+        </div>
+        <form id="filters" class="filters">
+          <select id="f-severity" aria-label="Severity"><option value="">All severities</option><option value="critical">Critical</option><option value="warning">Warning</option><option value="anomaly">Anomaly</option></select>
+          <select id="f-dataset" aria-label="Dataset"><option value="">All datasets</option><option value="events">Events</option><option value="postbacks">Postbacks</option><option value="mapping">Identifier mapping</option><option value="generic">Generic CSV</option></select>
+          <select id="f-rule" aria-label="Rule"><option value="">All rules</option></select>
+          <input id="f-search" type="search" placeholder="Search value or text" aria-label="Search">
+        </form>
+        <table class="table">
+          <thead><tr><th>Severity</th><th>File</th><th class="num">Row</th><th>Column</th><th>Rule</th><th>Value</th><th>Explanation</th></tr></thead>
+          <tbody id="findings-body"></tbody>
+        </table>
+        <div class="pager">
+          <button id="prev-page" class="btn-secondary" type="button">Previous</button>
+          <span id="page-info" class="muted"></span>
+          <button id="next-page" class="btn-secondary" type="button">Next</button>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+</body>
+</html>

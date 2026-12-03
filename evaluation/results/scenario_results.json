@@ -1,0 +1,786 @@
+{
+  "meta": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v553-x86_64-with-glibc2.39",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "fastapi": "0.163.1"
+  },
+  "scenarios": [
+    {
+      "code": "S00",
+      "title": "Clean baseline",
+      "rows_analysed": 21650,
+      "quality_score": 100.0,
+      "counts": {
+        "critical": 0,
+        "warning": 0,
+        "anomaly": 1
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 0,
+      "detected": 0,
+      "missed": 0,
+      "additional": [],
+      "detections": [],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 144
+    },
+    {
+      "code": "S01",
+      "title": "Duplicate event identifier",
+      "rows_analysed": 21650,
+      "quality_score": 99.99,
+      "counts": {
+        "critical": 1,
+        "warning": 0,
+        "anomaly": 1
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 1,
+      "detected": 1,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "duplicate_id",
+            "severity": "critical",
+            "file_name": "events.csv",
+            "row_number": 2002,
+            "value": null
+          },
+          "actual": {
+            "severity": "critical",
+            "rule": "duplicate_id",
+            "dataset": "events",
+            "file_name": "events.csv",
+            "row_number": 2002,
+            "column": "event_id",
+            "value": "EV-0000101",
+            "message": "event_id 'EV-0000101' already appears in row 102.",
+            "affected_rows": 1
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 151
+    },
+    {
+      "code": "S02",
+      "title": "Invalid timestamp (31 September)",
+      "rows_analysed": 21650,
+      "quality_score": 99.99,
+      "counts": {
+        "critical": 1,
+        "warning": 0,
+        "anomaly": 1
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 1,
+      "detected": 1,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "invalid_timestamp",
+            "severity": "critical",
+            "file_name": "events.csv",
+            "row_number": 502,
+            "value": null
+          },
+          "actual": {
+            "severity": "critical",
+            "rule": "invalid_timestamp",
+            "dataset": "events",
+            "file_name": "events.csv",
+            "row_number": 502,
+            "column": "timestamp",
+            "value": "2026-09-31T10:00:00Z",
+            "message": "'2026-09-31T10:00:00Z' is not a valid ISO 8601 timestamp.",
+            "affected_rows": 1
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 144
+    },
+    {
+      "code": "S03",
+      "title": "Event refers to an identifier absent from the mapping",
+      "rows_analysed": 21650,
+      "quality_score": 99.99,
+      "counts": {
+        "critical": 1,
+        "warning": 0,
+        "anomaly": 1
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 99.99
+      },
+      "expected": 1,
+      "detected": 1,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "unmapped_identifier",
+            "severity": "critical",
+            "file_name": "events.csv",
+            "row_number": 800,
+            "value": null
+          },
+          "actual": {
+            "severity": "critical",
+            "rule": "unmapped_identifier",
+            "dataset": "events",
+            "file_name": "events.csv",
+            "row_number": 800,
+            "column": "object_id",
+            "value": "OBJ-099",
+            "message": "object_id 'OBJ-099' is absent from mapping.internal_id.",
+            "affected_rows": 1
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 172
+    },
+    {
+      "code": "S04",
+      "title": "Unsupported postback status",
+      "rows_analysed": 21650,
+      "quality_score": 99.99,
+      "counts": {
+        "critical": 1,
+        "warning": 0,
+        "anomaly": 1
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 1,
+      "detected": 1,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "unsupported_status",
+            "severity": "critical",
+            "file_name": "postbacks.csv",
+            "row_number": 302,
+            "value": null
+          },
+          "actual": {
+            "severity": "critical",
+            "rule": "unsupported_status",
+            "dataset": "postbacks",
+            "file_name": "postbacks.csv",
+            "row_number": 302,
+            "column": "status",
+            "value": "approved_manual",
+            "message": "Status 'approved_manual' is not supported (allowed: approved, pending, rejected).",
+            "affected_rows": 1
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 132
+    },
+    {
+      "code": "S05",
+      "title": "Missing required click identifier",
+      "rows_analysed": 21650,
+      "quality_score": 99.99,
+      "counts": {
+        "critical": 1,
+        "warning": 0,
+        "anomaly": 1
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 1,
+      "detected": 1,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "missing_value",
+            "severity": "critical",
+            "file_name": "postbacks.csv",
+            "row_number": 122,
+            "value": null
+          },
+          "actual": {
+            "severity": "critical",
+            "rule": "missing_value",
+            "dataset": "postbacks",
+            "file_name": "postbacks.csv",
+            "row_number": 122,
+            "column": "click_id",
+            "value": "",
+            "message": "Required field 'click_id' is empty.",
+            "affected_rows": 1
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 173
+    },
+    {
+      "code": "S06",
+      "title": "Numeric value with a decimal comma",
+      "rows_analysed": 21650,
+      "quality_score": 99.99,
+      "counts": {
+        "critical": 1,
+        "warning": 0,
+        "anomaly": 1
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 1,
+      "detected": 1,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "invalid_number",
+            "severity": "critical",
+            "file_name": "events.csv",
+            "row_number": 465,
+            "value": null
+          },
+          "actual": {
+            "severity": "critical",
+            "rule": "invalid_number",
+            "dataset": "events",
+            "file_name": "events.csv",
+            "row_number": 465,
+            "column": "value",
+            "value": "12,50",
+            "message": "'12,50' is not a valid number.",
+            "affected_rows": 1
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 130
+    },
+    {
+      "code": "S07",
+      "title": "Duplicate internal identifier in the mapping",
+      "rows_analysed": 21651,
+      "quality_score": 99.99,
+      "counts": {
+        "critical": 1,
+        "warning": 0,
+        "anomaly": 1
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 1,
+      "detected": 1,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "duplicate_id",
+            "severity": "critical",
+            "file_name": "mapping.csv",
+            "row_number": 42,
+            "value": null
+          },
+          "actual": {
+            "severity": "critical",
+            "rule": "duplicate_id",
+            "dataset": "mapping",
+            "file_name": "mapping.csv",
+            "row_number": 42,
+            "column": "internal_id",
+            "value": "OBJ-005",
+            "message": "internal_id 'OBJ-005' already appears in row 6.",
+            "affected_rows": 1
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 132
+    },
+    {
+      "code": "S08",
+      "title": "Identifier with a leading space",
+      "rows_analysed": 21650,
+      "quality_score": 100.0,
+      "counts": {
+        "critical": 0,
+        "warning": 1,
+        "anomaly": 1
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 1,
+      "detected": 1,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "untrimmed_identifier",
+            "severity": "warning",
+            "file_name": "events.csv",
+            "row_number": 902,
+            "value": null
+          },
+          "actual": {
+            "severity": "warning",
+            "rule": "untrimmed_identifier",
+            "dataset": "events",
+            "file_name": "events.csv",
+            "row_number": 902,
+            "column": "user_id",
+            "value": "' U-00340'",
+            "message": "Identifier in 'user_id' has leading or trailing spaces.",
+            "affected_rows": 1
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 148
+    },
+    {
+      "code": "S09",
+      "title": "Event refers to a paused mapping entry",
+      "rows_analysed": 21650,
+      "quality_score": 100.0,
+      "counts": {
+        "critical": 0,
+        "warning": 1,
+        "anomaly": 1
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 1,
+      "detected": 1,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "non_active_mapping",
+            "severity": "warning",
+            "file_name": "events.csv",
+            "row_number": 1058,
+            "value": null
+          },
+          "actual": {
+            "severity": "warning",
+            "rule": "non_active_mapping",
+            "dataset": "events",
+            "file_name": "events.csv",
+            "row_number": 1058,
+            "column": "object_id",
+            "value": "OBJ-002",
+            "message": "object_id 'OBJ-002' is mapped with status 'paused'.",
+            "affected_rows": 1
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 129
+    },
+    {
+      "code": "S10",
+      "title": "Three extreme purchase values",
+      "rows_analysed": 21650,
+      "quality_score": 100.0,
+      "counts": {
+        "critical": 0,
+        "warning": 0,
+        "anomaly": 4
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 3,
+      "detected": 3,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "numeric_outlier",
+            "severity": "anomaly",
+            "file_name": "events.csv",
+            "row_number": 1186,
+            "value": null
+          },
+          "actual": {
+            "severity": "anomaly",
+            "rule": "numeric_outlier",
+            "dataset": "events",
+            "file_name": "events.csv",
+            "row_number": 1186,
+            "column": "value",
+            "value": "2150.00",
+            "message": "Value 2150.00 is above the upper outer fence 136.04 (Q1 = 41.88, Q3 = 65.42, k = 3).",
+            "affected_rows": 1
+          }
+        },
+        {
+          "expected": {
+            "rule": "numeric_outlier",
+            "severity": "anomaly",
+            "file_name": "events.csv",
+            "row_number": 4115,
+            "value": null
+          },
+          "actual": {
+            "severity": "anomaly",
+            "rule": "numeric_outlier",
+            "dataset": "events",
+            "file_name": "events.csv",
+            "row_number": 4115,
+            "column": "value",
+            "value": "1875.40",
+            "message": "Value 1875.40 is above the upper outer fence 136.04 (Q1 = 41.88, Q3 = 65.42, k = 3).",
+            "affected_rows": 1
+          }
+        },
+        {
+          "expected": {
+            "rule": "numeric_outlier",
+            "severity": "anomaly",
+            "file_name": "events.csv",
+            "row_number": 6257,
+            "value": null
+          },
+          "actual": {
+            "severity": "anomaly",
+            "rule": "numeric_outlier",
+            "dataset": "events",
+            "file_name": "events.csv",
+            "row_number": 6257,
+            "column": "value",
+            "value": "3020.99",
+            "message": "Value 3020.99 is above the upper outer fence 136.04 (Q1 = 41.88, Q3 = 65.42, k = 3).",
+            "affected_rows": 1
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 118
+    },
+    {
+      "code": "S11",
+      "title": "Collection gap: 70 % of one day's events removed",
+      "rows_analysed": 21263,
+      "quality_score": 100.0,
+      "counts": {
+        "critical": 0,
+        "warning": 0,
+        "anomaly": 2
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 1,
+      "detected": 1,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "volume_change",
+            "severity": "anomaly",
+            "file_name": "events.csv",
+            "row_number": null,
+            "value": "2026-09-20"
+          },
+          "actual": {
+            "severity": "anomaly",
+            "rule": "volume_change",
+            "dataset": "events",
+            "file_name": "events.csv",
+            "row_number": null,
+            "column": "timestamp",
+            "value": "2026-09-20",
+            "message": "167 records on 2026-09-20 (UTC) against a median of 687 for the preceding 7 days (24 %, below 50 %).",
+            "affected_rows": 1
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 151
+    },
+    {
+      "code": "S12",
+      "title": "Traffic spike: 2.6 times the usual events on one day",
+      "rows_analysed": 22797,
+      "quality_score": 100.0,
+      "counts": {
+        "critical": 0,
+        "warning": 0,
+        "anomaly": 2
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 1,
+      "detected": 1,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "volume_change",
+            "severity": "anomaly",
+            "file_name": "events.csv",
+            "row_number": null,
+            "value": "2026-09-24"
+          },
+          "actual": {
+            "severity": "anomaly",
+            "rule": "volume_change",
+            "dataset": "events",
+            "file_name": "events.csv",
+            "row_number": null,
+            "column": "timestamp",
+            "value": "2026-09-24",
+            "message": "1864 records on 2026-09-24 (UTC) against a median of 687 for the preceding 7 days (271 %, above 200 %).",
+            "affected_rows": 1
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 179
+    },
+    {
+      "code": "S13",
+      "title": "Generic CSV with an empty cell and a repeated row",
+      "rows_analysed": 21651,
+      "quality_score": 99.99,
+      "counts": {
+        "critical": 1,
+        "warning": 1,
+        "anomaly": 1
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 2,
+      "detected": 2,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "empty_cell",
+            "severity": "warning",
+            "file_name": "campaign_costs.csv",
+            "row_number": 42,
+            "value": null
+          },
+          "actual": {
+            "severity": "warning",
+            "rule": "empty_cell",
+            "dataset": "generic",
+            "file_name": "campaign_costs.csv",
+            "row_number": 42,
+            "column": "spend_eur",
+            "value": "",
+            "message": "Cell in column 'spend_eur' is empty.",
+            "affected_rows": 1
+          }
+        },
+        {
+          "expected": {
+            "rule": "duplicate_row",
+            "severity": "critical",
+            "file_name": "campaign_costs.csv",
+            "row_number": 114,
+            "value": null
+          },
+          "actual": {
+            "severity": "critical",
+            "rule": "duplicate_row",
+            "dataset": "generic",
+            "file_name": "campaign_costs.csv",
+            "row_number": 114,
+            "column": null,
+            "value": null,
+            "message": "Row is an exact copy of row 9.",
+            "affected_rows": 1
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 126
+    },
+    {
+      "code": "S14",
+      "title": "Events file without the user_id column (recognised by file name)",
+      "rows_analysed": 21650,
+      "quality_score": 15.26,
+      "counts": {
+        "critical": 18345,
+        "warning": 0,
+        "anomaly": 1
+      },
+      "dimensions": {
+        "completeness": 78.81,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 1,
+      "detected": 1,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "missing_column",
+            "severity": "critical",
+            "file_name": "events_export.csv",
+            "row_number": null,
+            "value": null
+          },
+          "actual": {
+            "severity": "critical",
+            "rule": "missing_column",
+            "dataset": "events",
+            "file_name": "events_export.csv",
+            "row_number": null,
+            "column": "user_id",
+            "value": null,
+            "message": "Required column(s) absent: user_id. Every row is counted as failing.",
+            "affected_rows": 18345
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 109
+    },
+    {
+      "code": "S15",
+      "title": "Unsupported mapping status",
+      "rows_analysed": 21650,
+      "quality_score": 99.99,
+      "counts": {
+        "critical": 1,
+        "warning": 0,
+        "anomaly": 1
+      },
+      "dimensions": {
+        "completeness": 100.0,
+        "uniqueness": 100.0,
+        "validity": 100.0,
+        "consistency": 100.0
+      },
+      "expected": 1,
+      "detected": 1,
+      "missed": 0,
+      "additional": [],
+      "detections": [
+        {
+          "expected": {
+            "rule": "unsupported_status",
+            "severity": "critical",
+            "file_name": "mapping.csv",
+            "row_number": 14,
+            "value": null
+          },
+          "actual": {
+            "severity": "critical",
+            "rule": "unsupported_status",
+            "dataset": "mapping",
+            "file_name": "mapping.csv",
+            "row_number": 14,
+            "column": "status",
+            "value": "deleted",
+            "message": "Status 'deleted' is not supported (allowed: active, archived, paused).",
+            "affected_rows": 1
+          }
+        }
+      ],
+      "missed_items": [],
+      "baseline_findings_present": 1,
+      "engine_ms": 124
+    }
+  ]
+}

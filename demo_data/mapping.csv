@@ -1,0 +1,41 @@
+internal_id,external_id,object_name,project,status
+OBJ-001,EXT-93699,Landing page 01,Retargeting,active
+OBJ-002,EXT-65088,Offer 02,Brand awareness,paused
+OBJ-003,EXT-74729,Article 03,Brand awareness,active
+OBJ-004,EXT-44239,Category page 04,Retargeting,active
+OBJ-005,EXT-47734,Product page 05,Newsletter,active
+OBJ-006,EXT-12109,Landing page 06,Retargeting,active
+OBJ-007,EXT-91908,Offer 07,Retargeting,active
+OBJ-008,EXT-40281,Article 08,Newsletter,active
+OBJ-009,EXT-27730,Category page 09,Autumn sale,active
+OBJ-010,EXT-38668,Product page 10,Brand awareness,active
+OBJ-011,EXT-87348,Landing page 11,Autumn sale,active
+OBJ-012,EXT-22429,Offer 12,Retargeting,active
+OBJ-013,EXT-94715,Article 13,Newsletter,active
+OBJ-014,EXT-46673,Category page 14,Brand awareness,active
+OBJ-015,EXT-38732,Product page 15,Brand awareness,archived
+OBJ-016,EXT-23443,Landing page 16,Brand awareness,active
+OBJ-017,EXT-46470,Offer 17,Brand awareness,active
+OBJ-018,EXT-26468,Article 18,Retargeting,active
+OBJ-019,EXT-93627,Category page 19,Brand awareness,active
+OBJ-020,EXT-37789,Product page 20,Newsletter,active
+OBJ-021,EXT-87677,Landing page 21,Newsletter,active
+OBJ-022,EXT-54840,Offer 22,Retargeting,active
+OBJ-023,EXT-16950,Article 23,Retargeting,active
+OBJ-024,EXT-79910,Category page 24,Autumn sale,active
+OBJ-025,EXT-12508,Product page 25,Autumn sale,active
+OBJ-026,EXT-40212,Landing page 26,Autumn sale,active
+OBJ-027,EXT-66311,Offer 27,Retargeting,active
+OBJ-028,EXT-57184,Article 28,Newsletter,active
+OBJ-029,EXT-75616,Category page 29,Newsletter,active
+OBJ-030,EXT-85494,Product page 30,Brand awareness,active
+OBJ-031,EXT-26044,Landing page 31,Brand awareness,active
+OBJ-032,EXT-64519,Offer 32,Retargeting,paused
+OBJ-033,EXT-30123,Article 33,Autumn sale,active
+OBJ-034,EXT-12416,Category page 34,Newsletter,paused
+OBJ-035,EXT-29612,Product page 35,Autumn sale,active
+OBJ-036,EXT-97527,Landing page 36,Brand awareness,paused
+OBJ-037,EXT-43766,Offer 37,Brand awareness,active
+OBJ-038,EXT-36799,Article 38,Autumn sale,active
+OBJ-039,EXT-50589,Category page 39,Autumn sale,active
+OBJ-040,EXT-29442,Product page 40,Newsletter,archived

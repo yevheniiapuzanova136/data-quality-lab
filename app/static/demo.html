@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event ingestion demo – Data Quality Lab</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/demo.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Data Quality Lab</h1>
+    <p class="subtitle">Event ingestion demo: a website sends analytics events to POST /api/events</p>
+  </div>
+  <nav class="topnav">
+    <a href="/">CSV scans</a>
+    <a href="/demo" aria-current="page">Event API demo</a>
+    <a href="/docs">API documentation</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <section class="card" aria-labelledby="send-title">
+      <h2 id="send-title">Simulated website</h2>
+      <p class="muted">Each button builds events in the browser and sends them as JSON, as a tracking script on a website would.</p>
+      <div class="demo-buttons">
+        <button type="button" class="btn-primary" data-scenario="valid">Send 5 valid events</button>
+        <button type="button" class="btn-secondary" data-scenario="invalid">Send 6 invalid events</button>
+        <button type="button" class="btn-secondary" data-scenario="mixed">Send a mixed batch of 8</button>
+        <button type="button" class="btn-secondary" data-scenario="outlier">Send a purchase with an extreme value</button>
+        <button type="button" class="btn-secondary" data-scenario="resend">Send the last batch again</button>
+      </div>
+      <p class="muted">The outlier detector needs at least 8 accepted purchase values: send valid events a few times first.</p>
+      <p id="send-message" class="message" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="custom-title">
+      <h2 id="custom-title">Custom JSON</h2>
+      <label for="custom-json" class="muted">One event object or an array of events</label>
+      <textarea id="custom-json" class="json-input" rows="11" spellcheck="false"></textarea>
+      <button type="button" id="send-custom" class="btn-secondary">Send JSON</button>
+    </section>
+
+    <section class="card" aria-labelledby="totals-title">
+      <div class="card-head">
+        <h2 id="totals-title">All received events</h2>
+        <button type="button" id="reset" class="btn-secondary btn-small">Reset</button>
+      </div>
+      <dl id="totals" class="totals"></dl>
+    </section>
+  </aside>
+
+  <main class="content">
+    <section class="card" id="empty-result">
+      <div class="empty">
+        <h2>No request sent yet</h2>
+        <p>Choose a scenario on the left. The response of the API shows how every event was validated and assessed:
+          accepted, accepted with warnings, or rejected because of a critical finding.</p>
+      </div>
+    </section>
+
+    <section id="result" hidden>
+      <div class="kpis">
+        <div class="kpi kpi-score"><span class="kpi-label">Quality score</span><span class="kpi-value" id="r-score">–</span><span class="kpi-note">events without critical findings</span></div>
+        <div class="kpi"><span class="kpi-label">Received</span><span class="kpi-value" id="r-received">–</span><span class="kpi-note" id="r-request"></span></div>
+        <div class="kpi kpi-ok"><span class="kpi-label">Accepted</span><span class="kpi-value" id="r-accepted">–</span><span class="kpi-note" id="r-warn"></span></div>
+        <div class="kpi kpi-critical"><span class="kpi-label">Rejected</span><span class="kpi-value" id="r-rejected">–</span><span class="kpi-note">critical findings</span></div>
+        <div class="kpi kpi-anomaly"><span class="kpi-label">Anomaly flags</span><span class="kpi-value" id="r-anomaly">–</span><span class="kpi-note">for review</span></div>
+      </div>
+
+      <section class="card">
+        <div class="card-head"><h2>Validation result of each event</h2><span class="muted" id="r-dims"></span></div>
+        <table class="table events-table">
+          <thead><tr><th>#</th><th>event_id</th><th>event_type</th><th>Status</th><th>Findings</th></tr></thead>
+          <tbody id="r-rows"></tbody>
+        </table>
+      </section>
+
+      <div class="grid-2">
+        <section class="card">
+          <h2>Request sent</h2>
+          <pre id="r-request-json" class="json-view"></pre>
+        </section>
+        <section class="card">
+          <h2>Response received</h2>
+          <pre id="r-response-json" class="json-view"></pre>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
